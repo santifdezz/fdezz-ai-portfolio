@@ -31,11 +31,12 @@ ES = dict(
  exp=[
   ("Data Scientist", "Qaleon Solutions · Consultoría de IA, Madrid", "2025 – Actualidad", [
     "Rol multiproyecto con soluciones para distintos sectores, incluido un cliente multinacional: más de 30.000 documentos y 20M+ de datos procesados.",
-    "Desarrollo de sistemas RAG (LangChain, FAISS), pipelines ETL orquestados con Airflow, modelos de visión para detección y clasificación y análisis de sentimiento.",
-    "Responsable de la investigación previa y de la búsqueda de los recursos que necesita cada solución; apoyo y mantenimiento de la infraestructura (Docker, entornos de producción) y cumplimiento de ISO 27001.",
-    "Optimización de consultas a bases de datos y colaboración directa con clientes."]),
+    "Validación automática de documentos (OCR, embedder, LLM, Airflow, prompt caching): de ~500 al día a mano a más de 2.000 por hora, con 96% de acierto.",
+    "RAG (LangChain, FAISS), agentes con LangGraph, ETL con Airflow, modelos de visión y análisis de sentimiento.",
+    "Investigación previa y búsqueda de recursos de cada solución; mantenimiento de la infraestructura (Docker, producción) y cumplimiento de ISO 27001.",
+    "Migración a ClickHouse y optimización de consultas (de más de 40 s a 1,5 s); colaboración directa con clientes."]),
   ("Fundador", "Makineo · Plataforma de música electrónica en España", "Junio 2025 – Actualidad", [
-    "Plataforma full-stack para la escena de música electrónica española con más de 900 experiencias próximas, panel de administración propio y app móvil nativa.",
+    "Plataforma full-stack para la escena de música electrónica española con más de 900 experiencias próximas en 21 ciudades, scraping con IA, panel propio y app móvil nativa; diseñada para gastar poco (embedders baratos, consultas cacheadas).",
     "Nuxt, Vue, TypeScript, FastAPI, PostgreSQL, Capacitor y pruebas E2E con Playwright."]),
   ("Quality Assurance (prácticas, grado superior)", "Merlin Software", "Abril – Junio 2024", [
     "Pruebas automatizadas con Cypress, Karate, JMeter y Appium; optimización de los flujos de testing e informe detallado de incidencias en tiempo real."]),
@@ -56,9 +57,9 @@ ES = dict(
  ],
  skills_h="Competencias técnicas",
  skills=[
-  ("Lenguajes y datos", "Python (Pandas, NumPy, Scikit-learn), SQL, TypeScript; PostgreSQL, MySQL, MongoDB, Redis."),
-  ("IA y ML", "RAG (LangChain, FAISS, Ollama), visión por computador, modelado predictivo, regresión, clasificación, redes convolucionales."),
-  ("Datos e infraestructura", "Apache Airflow, Apache NiFi, Spark, Kafka, Docker; scraping con Requests, BeautifulSoup y Selenium."),
+  ("Lenguajes y datos", "Python (Pandas, Scikit-learn), SQL, TypeScript; PostgreSQL, ClickHouse, MySQL, MongoDB, Redis."),
+  ("IA y ML", "RAG (LangChain, LangGraph, FAISS, Ollama), OCR, visión por computador, modelado predictivo, regresión, clasificación, redes convolucionales."),
+  ("Datos e infraestructura", "Apache Airflow, Apache NiFi, Spark, Kafka, Docker; scraping (Requests, BeautifulSoup, Selenium)."),
   ("Calidad y visualización", "Cypress, Karate, JMeter, Appium, Playwright; Power BI, Matplotlib, Seaborn. Scrum y Agile."),
  ],
  lang_h="Idiomas", langs="Gallego (nativo) · Español (nativo) · Inglés (B2)",
@@ -73,11 +74,12 @@ EN = dict(
  exp=[
   ("Data Scientist", "Qaleon Solutions · AI Consulting, Madrid", "2025 – Present", [
     "Multi-project role delivering solutions across several sectors, including a multinational client: 30,000+ documents and 20M+ data records processed.",
-    "Built RAG systems (LangChain, FAISS), ETL pipelines orchestrated with Airflow, vision models for detection and classification, and sentiment analysis.",
-    "Owned the prior research and the sourcing of the resources each solution needs; supported and maintained the infrastructure (Docker, production environments) and ISO 27001 compliance.",
-    "Database query optimisation and direct collaboration with clients."]),
+    "Automated document validation (OCR, embedder, LLM, Airflow, prompt caching): from ~500 a day by hand to 2,000+ an hour, at 96% accuracy.",
+    "RAG (LangChain, FAISS), agents with LangGraph, Airflow ETL, vision models and sentiment analysis.",
+    "Prior research and sourcing of each solution's resources; infrastructure upkeep (Docker, production) and ISO 27001 compliance.",
+    "ClickHouse migration and query optimisation (40+ seconds down to 1.5); direct collaboration with clients."]),
   ("Founder", "Makineo · Electronic music platform in Spain", "June 2025 – Present", [
-    "Full-stack platform for the Spanish electronic music scene with 900+ upcoming experiences, a custom admin panel and a native mobile app.",
+    "Full-stack platform for the Spanish electronic music scene with 900+ upcoming experiences in 21 cities, AI-assisted scraping, a custom admin panel and a native mobile app; built to run cheap (low-cost embedders, cached queries).",
     "Nuxt, Vue, TypeScript, FastAPI, PostgreSQL, Capacitor and end-to-end tests with Playwright."]),
   ("Quality Assurance (internship)", "Merlin Software", "April – June 2024", [
     "Automated tests with Cypress, Karate, JMeter and Appium; streamlined testing flows and real-time incident reporting."]),
@@ -98,8 +100,8 @@ EN = dict(
  ],
  skills_h="Technical skills",
  skills=[
-  ("Languages and data", "Python (Pandas, NumPy, Scikit-learn), SQL, TypeScript; PostgreSQL, MySQL, MongoDB, Redis."),
-  ("AI and ML", "RAG (LangChain, FAISS, Ollama), computer vision, predictive modelling, regression, classification, convolutional networks."),
+  ("Languages and data", "Python (Pandas, NumPy, Scikit-learn), SQL, TypeScript; PostgreSQL, ClickHouse, MySQL, MongoDB, Redis."),
+  ("AI and ML", "RAG (LangChain, LangGraph, FAISS, Ollama), OCR, computer vision, predictive modelling, regression, classification, convolutional networks."),
   ("Data and infrastructure", "Apache Airflow, Apache NiFi, Spark, Kafka, Docker; scraping with Requests, BeautifulSoup and Selenium."),
   ("Quality and visualisation", "Cypress, Karate, JMeter, Appium, Playwright; Power BI, Matplotlib, Seaborn. Scrum and Agile."),
  ],
