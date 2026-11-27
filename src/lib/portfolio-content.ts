@@ -210,6 +210,20 @@ const contentEN: PortfolioContent = {
       media: { src: '/work/cuadroscan.jpg', alt: 'CuadroScan: result of a panel review with the single-line diagram and a non-compliance stamp' },
     },
     {
+      id: 'planner',
+      title: 'Planner',
+      description:
+        'Room planner in the browser: draw the room, type the furniture you own the way you would say it, and each piece lands in a sensible spot, then see it in 3D by night or day. It flags in red whatever collides, sticks out of the room or blocks the door. No account, works offline.',
+      status: 'in-progress',
+      statusColor: 'yellow',
+      technologies: ['TypeScript', 'Three.js', 'Vite', 'Vitest', 'Playwright'],
+      features: ['82 pieces in 11 categories, plus any custom size', 'Furniture typed in plain words and placed automatically', 'Collision and door-swing checks before you buy', 'Plan shared inside the link; works offline, installable'],
+      links: {
+        demo: 'https://planner.sfseoane.es',
+      },
+      media: { src: '/work/planner.jpg', alt: 'Planner home page: the headline and a 3D model of an L-shaped room with a DJ booth, at night' },
+    },
+    {
       id: 'makineobeats',
       title: 'MakineoBeats',
       description:
@@ -451,6 +465,20 @@ const contentES: PortfolioContent = {
         demo: 'https://cuadroscan.sfseoane.es',
       },
       media: { src: '/work/cuadroscan.jpg', alt: 'CuadroScan: resultado de la revisión de un cuadro con el esquema unifilar y un sello de no conforme' },
+    },
+    {
+      id: 'planner',
+      title: 'Planner',
+      description:
+        'Planificador de habitaciones en el navegador: dibujas el cuarto, escribes tus muebles como lo dirías y cada uno va a su sitio, y lo ves en 3D de noche o de día. Marca en rojo lo que choca, se sale de la habitación o no deja abrir la puerta. Sin cuenta y sin conexión.',
+      status: 'in-progress',
+      statusColor: 'yellow',
+      technologies: ['TypeScript', 'Three.js', 'Vite', 'Vitest', 'Playwright'],
+      features: ['82 piezas en 11 categorías, y cualquiera a medida', 'Muebles escritos a mano y colocados solos', 'Avisa de choques y del barrido de la puerta antes de comprar', 'El plano va en el enlace; funciona sin conexión y se instala'],
+      links: {
+        demo: 'https://planner.sfseoane.es',
+      },
+      media: { src: '/work/planner.jpg', alt: 'Portada de Planner: el titular y la maqueta 3D de un cuarto en L con cabina DJ, de noche' },
     },
     {
       id: 'makineobeats',

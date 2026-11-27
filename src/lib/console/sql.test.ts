@@ -27,7 +27,7 @@ describe("run · SELECT", () => {
   });
 
   it("is case-insensitive about keywords and names, and forgives a missing semicolon", () => {
-    expect(values("select TITLE from Projects")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["MakineoBeats"], ["ChutaBol"]]);
+    expect(values("select TITLE from Projects")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"]]);
   });
 
   it("projects, filters, orders and limits", () => {
