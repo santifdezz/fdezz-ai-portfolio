@@ -246,7 +246,9 @@ const contentEN: PortfolioContent = {
       statusColor: 'yellow',
       technologies: ['TypeScript', 'Three.js', 'React Three Fiber', 'Vitest', 'Playwright'],
       features: ['10 parody franchises in one big-headed league', 'Own deterministic physics engine, fixed timestep', 'Utility-based AI, from Amateur to Legend', 'Keyboard and gamepad, remappable'],
-      links: {},
+      links: {
+        demo: 'https://chutabol.sfseoane.es',
+      },
       media: { src: '/work/chutabol.jpg', alt: 'ChutaBol main menu: the logo, the game modes and a news ticker' },
     },
   ],
@@ -503,7 +505,9 @@ const contentES: PortfolioContent = {
       statusColor: 'yellow',
       technologies: ['TypeScript', 'Three.js', 'React Three Fiber', 'Vitest', 'Playwright'],
       features: ['10 franquicias de parodia en una liga cabezona', 'Motor de física propio y determinista, paso fijo', 'IA por utilidad, de Amateur a Leyenda', 'Teclado y mando, con teclas remapeables'],
-      links: {},
+      links: {
+        demo: 'https://chutabol.sfseoane.es',
+      },
       media: { src: '/work/chutabol.jpg', alt: 'Menú principal de ChutaBol: el logo, los modos de juego y un teletipo de noticias' },
     },
   ],

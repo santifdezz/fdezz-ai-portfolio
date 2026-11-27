@@ -41,7 +41,9 @@ describe("run · SELECT", () => {
     expect(values("SELECT title FROM projects WHERE founder = true")).toEqual([["Makineo"]]);
     expect(values("SELECT skill FROM skills WHERE skill ILIKE 'pyt%'")).toEqual([["Python"]]);
     expect(values("SELECT title FROM projects WHERE 'Capacitor' = ANY(stack)")).toEqual([["Makineo"]]);
-    expect(values("SELECT title FROM projects WHERE site IS NULL")).toEqual([["ChutaBol"]]);
+    // every project has a live site now: IS NULL matches none and IS NOT NULL matches all
+    expect(values("SELECT title FROM projects WHERE site IS NULL")).toEqual([]);
+    expect(values("SELECT title FROM projects WHERE site IS NOT NULL")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"]]);
     expect(values("SELECT title FROM projects WHERE stack ILIKE '%capacitor%' AND status != 'in-progress'")).toEqual([["Makineo"]]);
   });
 
