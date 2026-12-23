@@ -251,6 +251,20 @@ const contentEN: PortfolioContent = {
       },
       media: { src: '/work/chutabol.jpg', alt: 'ChutaBol main menu: the logo, the game modes and a news ticker' },
     },
+    {
+      id: 'smashit',
+      title: 'Smashit',
+      description:
+        'First-person ping pong, one on one, free in the browser, with mouse and keyboard or with your finger. Story mode, tournaments, daily challenges, replays, a leaderboard and a shop with coins won by playing, no real money. Anyone can play against the machine; multiplayer is in testing and needs a password.',
+      status: 'in-progress',
+      statusColor: 'yellow',
+      technologies: ['TypeScript', 'Three.js', 'Vite', 'WebRTC', 'Node.js', 'SQLite', 'Docker', 'nginx'],
+      features: ['6 rivals, each with their own style', 'Own deterministic physics engine', 'Open to everyone against the machine', 'WebRTC multiplayer in testing, with a password'],
+      links: {
+        demo: 'https://smashit.sfseoane.es',
+      },
+      media: { src: '/work/smashit.jpg', alt: 'Smashit match in first person: the paddle in hand, the ball coming over the net and the rival across the table' },
+    },
   ],
 
   services: [
@@ -509,6 +523,20 @@ const contentES: PortfolioContent = {
         demo: 'https://chutabol.sfseoane.es',
       },
       media: { src: '/work/chutabol.jpg', alt: 'Menú principal de ChutaBol: el logo, los modos de juego y un teletipo de noticias' },
+    },
+    {
+      id: 'smashit',
+      title: 'Smashit',
+      description:
+        'Ping pong en primera persona, uno contra uno y gratis en el navegador, con ratón y teclado o con el dedo. Modo historia, torneos, retos diarios, repeticiones, clasificación y una tienda con monedas ganadas jugando, sin dinero real. Contra la máquina juega cualquiera; el multijugador está en pruebas y va con contraseña.',
+      status: 'in-progress',
+      statusColor: 'yellow',
+      technologies: ['TypeScript', 'Three.js', 'Vite', 'WebRTC', 'Node.js', 'SQLite', 'Docker', 'nginx'],
+      features: ['6 rivales, cada uno con su estilo', 'Motor de física propio y determinista', 'Contra la máquina, abierto a todo el mundo', 'Multijugador WebRTC en pruebas, con contraseña'],
+      links: {
+        demo: 'https://smashit.sfseoane.es',
+      },
+      media: { src: '/work/smashit.jpg', alt: 'Partido de Smashit en primera persona: la pala en la mano, la pelota que cruza la red y el rival al otro lado de la mesa' },
     },
   ],
 

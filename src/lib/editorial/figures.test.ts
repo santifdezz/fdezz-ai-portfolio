@@ -24,6 +24,7 @@ describe("getProjectFigure — real content", () => {
   it.each([
     ["makineobeats", { pre: "", value: "16", label: "genres, each one a pack" }],
     ["chutabol", { pre: "", value: "10", label: "parody franchises in one big-headed league" }],
+    ["smashit", { pre: "", value: "6", label: "rivals, each with their own style" }],
     ["makineo", { pre: "", value: "900+", label: "upcoming experiences" }],
   ])("en · %s", (id, expected) => {
     expect(figureOf("en", id)).toEqual(expected);
@@ -32,6 +33,7 @@ describe("getProjectFigure — real content", () => {
   it.each([
     ["makineobeats", { pre: "", value: "16", label: "géneros, cada uno es un pack" }],
     ["chutabol", { pre: "", value: "10", label: "franquicias de parodia en una liga cabezona" }],
+    ["smashit", { pre: "", value: "6", label: "rivales, cada uno con su estilo" }],
     ["makineo", { pre: "", value: "900+", label: "experiencias próximas" }],
   ])("es · %s", (id, expected) => {
     expect(figureOf("es", id)).toEqual(expected);

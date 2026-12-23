@@ -27,7 +27,7 @@ describe("run · SELECT", () => {
   });
 
   it("is case-insensitive about keywords and names, and forgives a missing semicolon", () => {
-    expect(values("select TITLE from Projects")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"]]);
+    expect(values("select TITLE from Projects")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"], ["Smashit"]]);
   });
 
   it("projects, filters, orders and limits", () => {
@@ -43,7 +43,7 @@ describe("run · SELECT", () => {
     expect(values("SELECT title FROM projects WHERE 'Capacitor' = ANY(stack)")).toEqual([["Makineo"]]);
     // every project has a live site now: IS NULL matches none and IS NOT NULL matches all
     expect(values("SELECT title FROM projects WHERE site IS NULL")).toEqual([]);
-    expect(values("SELECT title FROM projects WHERE site IS NOT NULL")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"]]);
+    expect(values("SELECT title FROM projects WHERE site IS NOT NULL")).toEqual([["Makineo"], ["Punch"], ["CuadroScan"], ["Planner"], ["MakineoBeats"], ["ChutaBol"], ["Smashit"]]);
     expect(values("SELECT title FROM projects WHERE stack ILIKE '%capacitor%' AND status != 'in-progress'")).toEqual([["Makineo"]]);
   });
 
