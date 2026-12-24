@@ -1,6 +1,6 @@
 # sfseoane — Data Engineer Portfolio
 
-A portfolio built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. An editorial landing page (serif display type, a signal-field hero, a pinned horizontal project gallery, a DAW-style timeline) presents Santiago from real data; behind **⌘K**, a `psql` session on the portfolio itself.
+A portfolio built with **Next.js 16**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. An editorial landing page (serif display type, a signal-field hero, a 3D room where every object is a project, a DAW-style timeline) presents Santiago from real data; behind **⌘K**, a `psql` session on the portfolio itself.
 
 ## Features
 
@@ -50,6 +50,28 @@ meta-commands `\?`, `\d [table]`, `\x [on|off|auto]` and `\q`.
 It is not an assistant: a plain question gets psql's syntax error plus a
 clickable hint with the query that answers it. The engine is pure and tested
 (`src/lib/console/`).
+
+## The room
+
+On wide screens with a mouse, the gallery opens as a 3D room (`RoomTour`): the
+scroll is the camera and each object is a project. What stands there comes out
+of the projects themselves: the furniture from Planner's engine, the ping pong
+table from Smashit, the footballers from ChutaBol, the electrical board from a
+CuadroScan sample, the marks on the boxing machine from Punch's showcase, and
+the booth plays a MakineoBeats render (makina, seed 42). Click an
+object to go to it (`hit.ts` says what is where) and, at the boxing machine, hit
+the bag. Phones, touch and reduced motion get the plain list with photos of the
+room, and download none of the 3D.
+
+- `scripts/room/plan.json` — the room, a Planner plan
+- `scripts/room/export.mjs` — rebuilds `public/room/` from the repos (read-only)
+- `scripts/room/still.mjs` — takes every photo of it: the still shown while it loads,
+  the ones in the list and the one in `og-image.png`. Run it after changing the room
+- `src/lib/room/` — camera path and what each corner does (pure, tested), and the three.js scene
+
+A new project needs its stop: an entry in `TOUR_IDS` and `SHOTS`
+(`src/lib/room/path.ts`), an object in the scene, its
+box in `hit.ts` and its photo in `photos.ts`. Tests fail until it has them.
 
 ## Project Structure
 
@@ -134,7 +156,7 @@ array **in both `contentEN` and `contentES`**:
 }
 ```
 
-On the landing gallery, the giant number on each project's coloured plate is
+In the project list, the giant number on each project's coloured plate is
 lifted from that project's own `features`/`description` (the largest figure,
 e.g. `200+` → "events managed"). To pick its plate colour, add
 the `id` to `PLATE_BY_PROJECT` in `src/components/editorial/ProjectSlide.tsx`;

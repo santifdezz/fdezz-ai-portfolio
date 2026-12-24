@@ -1,28 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeSlideIndex, readingPosition, revealWindow } from "./scroll";
-
-describe("activeSlideIndex", () => {
-  it("maps progress evenly onto slides", () => {
-    expect(activeSlideIndex(0, 5)).toBe(0);
-    expect(activeSlideIndex(0.5, 5)).toBe(2);
-    expect(activeSlideIndex(1, 5)).toBe(4);
-  });
-
-  it("switches at the halfway point between two slides", () => {
-    expect(activeSlideIndex(0.124, 5)).toBe(0);
-    expect(activeSlideIndex(0.126, 5)).toBe(1);
-  });
-
-  it("clamps progress outside 0..1", () => {
-    expect(activeSlideIndex(-0.3, 5)).toBe(0);
-    expect(activeSlideIndex(1.7, 5)).toBe(4);
-  });
-
-  it("handles one or zero slides", () => {
-    expect(activeSlideIndex(0.8, 1)).toBe(0);
-    expect(activeSlideIndex(0.8, 0)).toBe(0);
-  });
-});
+import { readingPosition, revealWindow } from "./scroll";
 
 describe("revealWindow", () => {
   it("starts the first word at 0 and finishes the last word at 1", () => {

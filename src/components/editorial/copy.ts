@@ -1,4 +1,5 @@
 import type { ThesisFacts } from "@/lib/editorial/ventures";
+import type { PhotoId } from "@/lib/room/photos";
 import type { Locale } from "@/lib/portfolio-content";
 
 export const SECTION_IDS = ["point", "work", "experience", "stack", "contact"] as const;
@@ -55,6 +56,20 @@ export interface EditorialCopy {
     pad: (n: number, title: string) => string;
     visit: (host: string) => string;
     caseStudy: string;
+    /** The 3D room (RoomTour): one object per project. */
+    tour: {
+      open: string;
+      how: string;
+      /** Punching the bag of Punch's machine. */
+      hit: string;
+      skip: string;
+      play: string;
+      pause: string;
+      made: (maker: string) => string;
+      madeHow: string;
+      /** What each photo of the room shows, for where the room is only photos. */
+      photos: Record<PhotoId, string>;
+    };
   };
   experience: { eyebrow: string; lead: (n: number) => string; rest: string; current: string };
   stack: { eyebrow: string; lead: string; rest: string; meta: (items: number, groups: number) => string };
@@ -62,7 +77,7 @@ export interface EditorialCopy {
   /** psql's result footer, closing each section: "(2 rows)". */
   resultRows: (n: number) => string;
   clipboard: { copy: string; copied: string; failed: string; failedHint: string };
-  cursor: { scroll: string; repo: string; contact: string };
+  cursor: { repo: string; contact: string };
   intro: { role: string };
 }
 
@@ -114,6 +129,25 @@ export const COPY: Record<Locale, EditorialCopy> = {
       pad: (n, title) => `Go to project ${n}: ${title}`,
       visit: (host) => `Visit ${host}`,
       caseStudy: "How it's built",
+      tour: {
+        open: "My room. Every object is a project.",
+        how: "Scroll, or click one",
+        hit: "Hit it",
+        skip: "Skip the tour",
+        play: "Play a track",
+        pause: "Pause",
+        made: (maker) => `This room is made with ${maker}.`,
+        madeHow: "You draw the room, write your furniture the way you would say it and see it in 3D. The furniture here came out of its engine; the ping pong table, out of Smashit, and the footballers, out of ChutaBol. You can draw yours.",
+        photos: {
+          room: "The room in 3D, seen from above: a desk under a green neon star, a DJ booth, an electrical board, a football pitch on a low table, a ping pong table and a boxing machine.",
+          makineo: "Makineo's star in green neon over a desk with its website on the monitor.",
+          cuadroscan: "An electrical board on the wall, each breaker marked green or red, and its diagram taped underneath.",
+          makineobeats: "A DJ booth with two decks, two speakers and a screen plotting the music.",
+          chutabol: "Two footballers from the game heading a ball to each other on a pitch on a low table.",
+          smashit: "The game's ping pong table and paddles in the middle of a rally.",
+          punch: "A boxing machine that marks websites out of 100, with its red bag.",
+        },
+      },
     },
     experience: {
       eyebrow: "Experience",
@@ -143,7 +177,7 @@ export const COPY: Record<Locale, EditorialCopy> = {
       failed: "Select it",
       failedHint: "Couldn't copy. Select the address to copy it.",
     },
-    cursor: { scroll: "Scroll", repo: "GitHub ↗", contact: "Contact" },
+    cursor: { repo: "GitHub ↗", contact: "Contact" },
     intro: { role: "Data Scientist" },
   },
   es: {
@@ -193,6 +227,25 @@ export const COPY: Record<Locale, EditorialCopy> = {
       pad: (n, title) => `Ir al proyecto ${n}: ${title}`,
       visit: (host) => `Visitar ${host}`,
       caseStudy: "Cómo está hecho",
+      tour: {
+        open: "Mi habitación. Cada objeto es un proyecto.",
+        how: "Baja, o pincha uno",
+        hit: "Pégale",
+        skip: "Saltar el recorrido",
+        play: "Poner un tema",
+        pause: "Pausar",
+        made: (maker) => `Esta habitación está hecha con ${maker}.`,
+        madeHow: "Dibujas el cuarto, escribes tus muebles como lo dirías y lo ves en 3D. Los de aquí salen de su motor; la mesa de ping pong, de Smashit, y los futbolistas, de ChutaBol. Puedes dibujar la tuya.",
+        photos: {
+          room: "La habitación en 3D, vista desde arriba: un escritorio bajo una estrella de neón verde, una cabina de DJ, un cuadro eléctrico, un campo de fútbol sobre una mesa baja, una mesa de ping pong y una máquina de boxeo.",
+          makineo: "La estrella de Makineo en neón verde sobre un escritorio con su web en el monitor.",
+          cuadroscan: "Un cuadro eléctrico en la pared, con cada interruptor marcado en verde o rojo, y su esquema pegado debajo.",
+          makineobeats: "Una cabina de DJ con dos platos, dos altavoces y una pantalla que dibuja la música.",
+          chutabol: "Dos futbolistas del juego pasándose el balón de cabeza en un campo sobre una mesa baja.",
+          smashit: "La mesa de ping pong y las palas del juego en pleno peloteo.",
+          punch: "Una máquina de boxeo que puntúa webs sobre 100, con su saco rojo.",
+        },
+      },
     },
     experience: {
       eyebrow: "Experiencia",
@@ -222,7 +275,7 @@ export const COPY: Record<Locale, EditorialCopy> = {
       failed: "Selecciónalo",
       failedHint: "No se pudo copiar. Selecciona la dirección para copiarla.",
     },
-    cursor: { scroll: "Desliza", repo: "GitHub ↗", contact: "Contacto" },
+    cursor: { repo: "GitHub ↗", contact: "Contacto" },
     intro: { role: "Data Scientist" },
   },
 };

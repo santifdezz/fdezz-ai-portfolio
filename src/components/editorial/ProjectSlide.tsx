@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Github, Globe } from "lucide-react";
-import type { MotionValue } from "framer-motion";
 import type { ProjectData } from "@/lib/portfolio-content";
 import { getProjectFigures, isCompactFigure } from "@/lib/editorial/figures";
 import { getTechColor } from "@/lib/techColors";
+import { PHOTO, photoOf, photoSrc } from "@/lib/room/photos";
 import type { EditorialCopy } from "./copy";
-import { LiveRidges } from "./LiveRidges";
 import { Odometer } from "./Odometer";
 import { pad2 } from "./primitives";
 import { RidgeLines } from "./RidgeLines";
@@ -19,19 +18,13 @@ const PLATE_BY_PROJECT: Record<string, Plate> = {
 };
 const PLATE_ROTATION: Plate[] = ["rave", "oxblood", "bottle", "petrol", "umber"];
 
-export const plateFor = (projectId: string, index: number): Plate => PLATE_BY_PROJECT[projectId] ?? PLATE_ROTATION[index % PLATE_ROTATION.length];
+const plateFor = (projectId: string, index: number): Plate => PLATE_BY_PROJECT[projectId] ?? PLATE_ROTATION[index % PLATE_ROTATION.length];
 
 interface ProjectSlideProps {
   project: ProjectData;
   index: number;
   total: number;
   copy: EditorialCopy;
-  /** Custom-cursor label for the plate; only set while the gallery is pinned. */
-  cursorLabel?: string;
-  /** False while another slide is the pinned gallery's active one; its figure waits to roll. */
-  live?: boolean;
-  /** Pinned gallery only: draws the plate's ridges as the slide arrives. */
-  ridgeDraw?: MotionValue<number>;
 }
 
 const MAX_SIDE_FIGURES = 2;
@@ -39,34 +32,31 @@ const MAX_SIDE_FIGURES = 2;
 /**
  * One project: a cloth-coloured plate carrying its own number, beside the
  * facts. The plate is a slice of the hero's signal field; its headline figure
- * rolls in like a counter, with the project's other short figures under it.
+ * rolls in like a counter, with the project's other short figures under it
+ * and a photo of its corner of the room.
  */
-export function ProjectSlide({ project, index, total, copy, cursorLabel, live, ridgeDraw }: ProjectSlideProps) {
+export function ProjectSlide({ project, index, total, copy }: ProjectSlideProps) {
   const plate = plateFor(project.id, index);
   const [figure, ...others] = getProjectFigures(project);
   const sideFigures = others.filter(isCompactFigure).slice(0, MAX_SIDE_FIGURES);
+  const photo = photoOf(project.id);
   const titleId = `project-${project.id}`;
   const site = project.links.demo ? { href: project.links.demo, host: new URL(project.links.demo).host } : null;
 
   return (
     <article
       aria-labelledby={titleId}
-      className="grid overflow-hidden rounded-[1.5rem] border border-[hsl(var(--border))] bg-[hsl(var(--card))] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] pinned:h-full"
+      className="grid overflow-hidden rounded-[1.5rem] border border-[hsl(var(--border))] bg-[hsl(var(--card))] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
     >
       <div
-        data-cursor={cursorLabel}
-        className="relative isolate flex min-h-[16rem] flex-col justify-between gap-10 overflow-hidden p-6 sm:min-h-[22rem] sm:p-8 pinned:min-h-0"
+        className="relative isolate flex min-h-[16rem] flex-col justify-between gap-10 overflow-hidden p-6 sm:min-h-[22rem] sm:p-8"
         style={{ background: `hsl(var(--plate-${plate}))`, color: `hsl(var(--plate-${plate}-ink))` }}
       >
-        {ridgeDraw ? (
-          <LiveRidges ground={`hsl(var(--plate-${plate}))`} draw={ridgeDraw} className="absolute inset-x-0 top-[14%] -z-10 h-[62%] w-full opacity-[0.13]" />
-        ) : (
-          <RidgeLines ground={`hsl(var(--plate-${plate}))`} className="absolute inset-x-0 top-[14%] -z-10 h-[62%] w-full opacity-[0.13]" />
-        )}
+        <RidgeLines ground={`hsl(var(--plate-${plate}))`} className="absolute inset-x-0 top-[14%] -z-10 h-[62%] w-full opacity-[0.13]" />
         <div className="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.2em]">
           <span className="tabular-nums">
             {pad2(index + 1)}
-            <span className="opacity-60 pinned:hidden"> / {pad2(total)}</span>
+            <span className="opacity-60"> / {pad2(total)}</span>
           </span>
           <span className="opacity-80">({copy.work.status[project.status]})</span>
         </div>
@@ -77,11 +67,11 @@ export function ProjectSlide({ project, index, total, copy, cursorLabel, live, r
             <p
               className={`pl-[0.06em] font-display font-light italic leading-[0.82] tracking-[-0.045em] [font-variant-numeric:lining-nums_proportional-nums] ${
                 project.media
-                  ? "text-[clamp(3rem,13vw,5.5rem)] pinned:text-[clamp(3.25rem,5.6vw,6rem)]"
-                  : "text-[clamp(4.25rem,22vw,8.5rem)] pinned:text-[clamp(4.5rem,10.5vw,10rem)]"
+                  ? "text-[clamp(3rem,13vw,5.5rem)]"
+                  : "text-[clamp(4.25rem,22vw,8.5rem)]"
               }`}
             >
-              <Odometer value={figure.value} live={live} />
+              <Odometer value={figure.value} />
             </p>
             <figcaption className="mt-3 max-w-[18ch] font-display text-[clamp(1.15rem,1.7vw,1.6rem)] italic leading-tight">
               {figure.label}
@@ -100,7 +90,10 @@ export function ProjectSlide({ project, index, total, copy, cursorLabel, live, r
           <p className="font-display text-[clamp(4.5rem,10vw,9rem)] font-light italic leading-none">{pad2(index + 1)}</p>
         )}
 
-        {project.media && (
+        {photo && (
+          <Image src={photoSrc(photo)} alt={copy.work.tour.photos[photo]} {...PHOTO} sizes="(min-width: 768px) 45vw, 100vw" unoptimized className="-mx-6 -mb-6 block h-auto w-[calc(100%+3rem)] max-w-none sm:-mx-8 sm:-mb-8 sm:w-[calc(100%+4rem)]" />
+        )}
+        {!photo && project.media && (
           <div className="overflow-hidden rounded-md border border-current/25 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]">
             <Image src={project.media.src} alt={project.media.alt} width={1500} height={938} sizes="(min-width: 768px) 30rem, 90vw" unoptimized className="block h-auto w-full" />
           </div>

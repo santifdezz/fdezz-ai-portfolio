@@ -7,7 +7,7 @@ import { readingPosition } from "@/lib/editorial/scroll";
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 
-/** Pinned horizontal gallery: wide, tall enough, mouse/trackpad, motion allowed. */
+/** The projects as a room (RoomTour): wide, tall enough, mouse/trackpad, motion allowed. */
 export const PIN_QUERY = `(min-width: 768px) and (min-height: 560px) and ${FINE_POINTER} and ${MOTION_OK}`;
 /** Custom cursor: never on touch, small screens or reduced motion. */
 export const CURSOR_QUERY = `(min-width: 768px) and ${FINE_POINTER} and ${MOTION_OK}`;

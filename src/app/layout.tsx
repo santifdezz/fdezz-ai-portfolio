@@ -66,7 +66,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
-        alt: "sfseoane AI Terminal Portfolio",
+        alt: "Santiago Fernández beside his room in 3D, where every object is one of his projects",
         type: "image/png",
       },
     ],
